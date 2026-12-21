@@ -34,13 +34,14 @@ if (Test-Python) {
     if ($LASTEXITCODE) { $failed += 'Python packages (pillow, edge-tts)' }
 } else { $failed += 'Python' }
 
-Show-Step 80 'Antigravity CLI'
-if (-not (Get-Command agy -ErrorAction SilentlyContinue)) {
-    # Google's official installer
-    Invoke-RestMethod https://antigravity.google/cli/install.ps1 | Invoke-Expression
-    Update-Path
-}
-if (-not (Get-Command agy -ErrorAction SilentlyContinue) -and -not (Test-Path "$env:LOCALAPPDATA\agy\bin\agy.exe")) { $failed += 'Antigravity CLI' }
+Show-Step 80 'Editing styles'
+$home_ = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Aditor'
+New-Item -ItemType Directory -Force "$home_\brand", "$home_\jobs" | Out-Null
+# always the newest styles; lessons.md is the editor's own and is never overwritten
+try {
+    Invoke-WebRequest https://raw.githubusercontent.com/akash-sg/aditor-setup/main/STYLE.md -OutFile "$home_\AGENTS.md" -UseBasicParsing
+} catch { $failed += 'Editing styles (check the internet and run again)' }
+if (-not (Test-Path "$home_\lessons.md")) { Set-Content "$home_\lessons.md" '# Lessons from the editor''s corrections' -Encoding utf8 }
 
 Show-Step 95 'Kannada font'
 if (-not (Test-Path "$env:WINDIR\Fonts\NirmalaB.ttf") -and -not (Test-Path "$env:WINDIR\Fonts\Nirmala.ttc")) { $failed += 'Nirmala UI font (Windows Kannada supplemental fonts)' }
@@ -49,5 +50,5 @@ if ($failed) {
     Write-Host "Installation finished with problems. Not installed: $($failed -join ', ')"
 } else {
     Show-Step 100 'Installation done'
-    Write-Host 'Last step, once: open a new PowerShell window, type  agy  and sign in with Google.'
+    Write-Host "Ready. Open the Aditor folder on the Desktop in Antigravity. AI: read AGENTS.md in $home_ now."
 }
