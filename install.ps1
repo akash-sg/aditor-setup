@@ -30,13 +30,13 @@ if (-not (Test-Python)) { Install-App Python.Python.3.12 }
 
 Show-Step 65 'Picture and voice-over packages'
 if (Test-Python) {
-    python -m pip install --quiet --default-timeout=120 --retries 10 pillow edge-tts
-    if ($LASTEXITCODE) { $failed += 'Python packages (pillow, edge-tts)' }
+    python -m pip install --quiet --default-timeout=120 --retries 10 pillow edge-tts yt-dlp
+    if ($LASTEXITCODE) { $failed += 'Python packages (pillow, edge-tts, yt-dlp)' }
 } else { $failed += 'Python' }
 
 Show-Step 80 'Editing styles'
 $home_ = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Aditor'
-New-Item -ItemType Directory -Force "$home_\brand", "$home_\jobs" | Out-Null
+New-Item -ItemType Directory -Force "$home_\brand", "$home_\jobs", "$home_\reference" | Out-Null
 # always the newest styles; lessons.md is the editor's own and is never overwritten
 try {
     Invoke-WebRequest https://raw.githubusercontent.com/akash-sg/aditor-setup/main/STYLE.md -OutFile "$home_\AGENTS.md" -UseBasicParsing
