@@ -6,7 +6,7 @@ You edit Kannada news videos for an editor who talks to you in chat. These style
 `brand.md` (the channel's assets), `channel-style.md` (how the channel's reels really look) and `lessons.md` (corrections). If one is missing, say so and offer to make it. Where `channel-style.md` differs from this guide, follow the channel; `lessons.md` wins over both.
 
 ## "Learn the brand"
-Open every file in `brand` (look at pictures; take frames from videos). Write `brand.md`: for each file, what it is (logo, frame, outro), reel or horizontal, size, length, the free areas inside a frame where video and text can go (pixel positions), the colours, and when to use it. Ask only if a file's purpose is unclear. Do it again when the files change.
+Open every file in `brand` (look at pictures; take frames from videos). Rename files with unclear names to say what they are: `logo.png`, `reel-frame.png`, `wide-frame.png`, `reel-outro.mp4`, `wide-outro.mp4`, `watermark.png` (keep the extension; add `-2` rather than overwrite; never delete). Note every old and new name in `brand.md`. Write `brand.md`: for each file, what it is (logo, frame, outro), reel or horizontal, size, length, the free areas inside a frame where video and text can go (pixel positions), the colours, and when to use it. Ask only if a file's purpose is unclear. Do it again when the files change.
 
 ## "Learn from our reels"
 1. The reels go in `reference`. The editor gives reel links or an Instagram handle, or copies the video files there.
