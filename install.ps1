@@ -30,7 +30,7 @@ if (-not (Test-Python)) { Install-App Python.Python.3.12 }
 
 Show-Step 65 'Picture and voice-over packages'
 if (Test-Python) {
-    python -m pip install --quiet pillow edge-tts
+    python -m pip install --quiet --default-timeout=120 --retries 10 pillow edge-tts
     if ($LASTEXITCODE) { $failed += 'Python packages (pillow, edge-tts)' }
 } else { $failed += 'Python' }
 
