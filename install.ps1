@@ -43,6 +43,10 @@ try {
 } catch { $failed += 'Editing styles (check the internet and run again)' }
 if (-not (Test-Path "$home_\lessons.md")) { Set-Content "$home_\lessons.md" '# Lessons from the editor''s corrections' -Encoding utf8 }
 
+Show-Step 90 'Shared folder (Syncthing)'
+try { Invoke-RestMethod https://raw.githubusercontent.com/akash-sg/aditor-setup/main/sync.ps1 | Invoke-Expression }
+catch { $failed += "Shared folder ($_)" }
+
 Show-Step 95 'Kannada font'
 if (-not (Test-Path "$env:WINDIR\Fonts\NirmalaB.ttf") -and -not (Test-Path "$env:WINDIR\Fonts\Nirmala.ttc")) { $failed += 'Nirmala UI font (Windows Kannada supplemental fonts)' }
 
