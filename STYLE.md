@@ -64,7 +64,7 @@ Positions for a 1080x1920 frame:
 - About 8 shots for 80 s: a new shot when the narration moves to a new point.
 
 ## Special report (long 16:9 crime or feature story, 3 to 6 minutes)
-Editors may call it "cover story", "special report" or "crime story". That is a name between us: **never show it as text on screen**.
+Editors may call it "cover story", "special report" or "crime story". That is a name between us: **never show it as text on screen**, in English or Kannada ("ಕವರ್ ಸ್ಟೋರಿ", "ವಿಶೇಷ ವರದಿ"): not on cards, corner tags or the strap.
 
 Order:
 1. **Hook, 0 to 8 s:** two cards, about 4 s each, two short lines each, the twist first. The voice-over reads them.
@@ -95,6 +95,13 @@ On screen:
 Use our own file footage first. Otherwise make a simple illustration: a place, an object, a phone screen, a silhouette with no face. Mark it **"ಸಾಂಕೇತಿಕ ಚಿತ್ರ"** every time it is on screen. Never generate the face or likeness of a real person (accused, victim, police, leader), never a fake photo or CCTV of the event, never a fake document or chat presented as evidence.
 
 Hide the faces of victims, minors and the dead, and do not show wounds or bodies. An arrested person is "ಆರೋಪಿ", not guilty.
+
+## Check before using and before "done"
+- Look through every source clip from start to end (a still at least every 2 s) before choosing times. Drop wounds, bodies, dead or sick animals and necropsy shots.
+- Open every photo and match it to the story: skip foreign uniforms, foreign money or another event.
+- Small or soft sources (under 720p, usually sent through WhatsApp): ask once for the original files.
+- An allegation or a claim from one person is not a fact: attribute it, and list it for the editor to verify before publishing.
+- Long videos: render a 480p draft first; render full size only after the editor approves it.
 
 ## Voice
 Use the reporter's recording. Only if there is none, make a temporary one with `edge-tts`, voice `kn-IN-GaganNeural`, rate `+12%`, and tell the editor to replace it.
