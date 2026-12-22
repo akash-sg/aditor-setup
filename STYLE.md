@@ -60,6 +60,39 @@ Positions for a 1080x1920 frame:
 - Red corner tag top left. Logo top right (30px margin). Watermark right, just above the bar.
 - About 8 shots for 80 s: a new shot when the narration moves to a new point.
 
+## Special report (long 16:9 crime or feature story, 3 to 6 minutes)
+Editors may call it "cover story", "special report" or "crime story". That is a name between us: **never show it as text on screen**.
+
+Order:
+1. **Hook, 0 to 8 s:** two cards, about 4 s each, two short lines each, the twist first. The voice-over reads them.
+2. **Montage, about 10 s:** the strongest pictures, about 1.5 s each, no narration, music and hits only.
+3. **Teaser summary, 30 to 40 s:** what happened, without the answer.
+4. **Point cards:** 2 short lines, read aloud, 4 to 7 s. One before each new part of the story.
+5. **Story in parts,** about 60 s each: narration, then an official's or witness's bite of 20 to 40 s, then the next card.
+6. **Close:** what is still open or what happens next, then the outro.
+
+On screen:
+- Card: a red brush-stroke block with white text over a dimmed, faded frame from the story, sparks moving over it.
+- All through: a red headline strap at the bottom that types on and changes every 6 to 10 s, place tag top left, logo top right.
+- Portrait photos: whole photo in the middle, the sides filled with a blurred, darkened copy, slow zoom.
+- Name and role strip under every speaker.
+
+**Breathing space:** after a full sentence or thought, leave 0.5 to 1 s without voice, raise the music a little and change the picture there. Before a card or a bite, leave 1 to 2 s. A new picture every 2 to 4 s during narration, always matching the words.
+
+## Promo (20 to 45 s, also works as the hook of a long story)
+3 or 4 title cards, 3 to 4 s each, 2 or 3 lines (white, then yellow or red), on a dark fiery or smoky background. Between cards, 2 to 3 s of treated clips. Each card raises a question; never give the answer. End with the programme name and time, if the editor gives them.
+
+## Effects (one look per moment, only where it helps)
+- Black and white or sepia with grain ("vintage"): past events and reconstructions.
+- Slow motion (`setpts=2*PTS`, smooth with `minterpolate`) on a key walk, arrest or look. Freeze frame with a name tag to introduce a person.
+- Flash, zoom blur or short glitch: between a card and a clip. Not between every shot.
+- Sounds from `brand\sfx` if it exists: whoosh on card changes, hit when a card lands, riser before the twist, pop for name tags. Keep them under the voice, with a quiet music bed only if a music file is given. No effects over grief, the dead or a complaint.
+
+## When there is no picture or clip
+Use our own file footage first. Otherwise make a simple illustration: a place, an object, a phone screen, a silhouette with no face. Mark it **"ಸಾಂಕೇತಿಕ ಚಿತ್ರ"** every time it is on screen. Never generate the face or likeness of a real person (accused, victim, police, leader), never a fake photo or CCTV of the event, never a fake document or chat presented as evidence.
+
+Hide the faces of victims, minors and the dead, and do not show wounds or bodies. An arrested person is "ಆರೋಪಿ", not guilty.
+
 ## Voice
 Use the reporter's recording. Only if there is none, make a temporary one with `edge-tts`, voice `kn-IN-GaganNeural`, rate `+12%`, and tell the editor to replace it.
 
