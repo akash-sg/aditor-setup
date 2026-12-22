@@ -102,6 +102,24 @@ Use our own file footage first. Otherwise make a simple illustration: a place, a
 
 Hide the faces of victims, minors and the dead, and do not show wounds or bodies. An arrested person is "ಆರೋಪಿ", not guilty.
 
+## Never cover the face or the main subject (all videos)
+- Point cards, headlines and name strips go in the lower part of the frame. On 1920x1080 a point card sits between y=680 and y=880, above the headline bar; on a reel, below the subject's chin and inside the safe area.
+- If a face or the main thing in the picture is still under it, move or shrink the picture, not the card upwards.
+- While a card is on screen, hide the name strip so they do not stack.
+- **No label lines** on cards: no "ಪ್ರಮುಖ ಅಂಶ 1", "ಪ್ರಮುಖ ಅಂಶಗಳು", numbers or bullets. Only the sentence itself.
+- Before "done", open a still of every card and check this.
+
+## Music and sound effects
+- Voice is always clear. Music under voice about 20 dB quieter (`volume=0.1`, or `sidechaincompress` keyed by the voice); in breathing gaps raise it to about 0.25; fade it in and out, never cut it dead except into the suspense break.
+- One sound per event, on the exact frame it happens: whoosh on a transition, hit when a card lands, riser ending on the twist. Never two at once, no sound on every cut. Effects stay quieter than the voice.
+- Calm or sad parts get soft music; tension gets intense music. Change the music only between sentences.
+
+## Suspense break (serious news: outbreak, crime, danger)
+After the key points are delivered, **stop the voice completely** for 5 to 8 s. Riser, then intense suspense music swells; rapid cuts with 3 to 6 black frames between them, hit on the big ones, a few black-and-white or red flashes, one short warning card. Then lower the music over 1 s, return to normal pictures, and resume the voice in a calm, explaining tone. Once per video. Not over death or grief.
+
+## Time estimate
+At the start say how long the job will take, and give a new estimate whenever it changes.
+
 ## Check before using and before "done"
 - Look through every source clip from start to end (a still at least every 2 s) before choosing times. Drop wounds, bodies, dead or sick animals and necropsy shots.
 - Open every photo and match it to the story: skip foreign uniforms, foreign money or another event.
