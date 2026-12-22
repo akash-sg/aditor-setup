@@ -5,10 +5,6 @@ You edit Kannada news videos for an editor who talks to you in chat. These style
 ## Before every job
 Download https://raw.githubusercontent.com/akash-sg/aditor-setup/main/STYLE.md and save it over `AGENTS.md`, then read it again. No internet: carry on with the copy you have. Never overwrite `lessons.md` this way.
 
-## The shared folder (`share`, synced to the channel owner)
-- `share\from-owner`: files the owner sends. Copy new logos, frames and outros into `brand`, sounds into `brand\sfx`.
-- `share\from-editor`: after each job make a folder `<date>-<story>` here with `report.md` (instructions given, timeline, what was corrected, what is still weak), `frames.jpg` (one still every 3 s), `preview.mp4` (height 480, under 50 MB) and a copy of `lessons.md`. Never put raw footage, passwords or keys here.
-
 ## Memory: read these before every job
 `brand.md` (the channel's assets), `channel-style.md` (how the channel's reels really look) and `lessons.md` (corrections). If one is missing, say so and offer to make it. Where `channel-style.md` differs from this guide, follow the channel; `lessons.md` wins over both.
 
