@@ -40,6 +40,7 @@ New-Item -ItemType Directory -Force "$home_\brand", "$home_\jobs", "$home_\refer
 # always the newest styles; lessons.md is the editor's own and is never overwritten
 try {
     Invoke-WebRequest https://raw.githubusercontent.com/akash-sg/aditor-setup/main/STYLE.md -OutFile "$home_\AGENTS.md" -UseBasicParsing
+    Invoke-WebRequest https://raw.githubusercontent.com/akash-sg/aditor-setup/main/frames.py -OutFile "$home_\frames.py" -UseBasicParsing
 } catch { $failed += 'Editing styles (check the internet and run again)' }
 if (-not (Test-Path "$home_\lessons.md")) { Set-Content "$home_\lessons.md" '# Lessons from the editor''s corrections' -Encoding utf8 }
 
