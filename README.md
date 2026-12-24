@@ -1,22 +1,20 @@
 # Aditor setup
 
-Paste this one message into the Antigravity chat and press Enter. Click **Allow** / **Yes** when asked.
+Open **PowerShell** (Start menu, type PowerShell), paste this line and press Enter. It uses no AI limit.
 
 ```
-Install all: run this in PowerShell, show me the progress, then read AGENTS.md in the Aditor folder on my Desktop: irm https://raw.githubusercontent.com/akash-sg/aditor-setup/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/akash-sg/aditor-setup/main/install.ps1 | iex
 ```
 
-It installs FFmpeg, Google Chrome, Python, Pillow, edge-tts and yt-dlp, and makes `Desktop\Aditor` with the editing styles.
-Run the same message again to get updates.
+It installs FFmpeg, Google Chrome, Python, Pillow, edge-tts and yt-dlp, makes `Desktop\Aditor`, and puts **Aditor Dashboard** on the Desktop.
+Run the same line again to get updates. Your `brand`, `jobs`, `output` and `lessons.md` are never changed.
 
-## Teach it the channel (once)
-Open the `Aditor` folder in Antigravity, put the logo, frames and outros in `brand`, then write:
-
-```
-Read AGENTS.md. Learn the brand. Then learn from our reels: <Instagram handle or reel links>
-```
+## Once
+Put these in `Aditor\brand`: `logo.png` (black square logo), `reel-outro.mp4`, `wide-outro.mp4`, and sound effects in `brand\sfx`.
 
 ## Making a video
-1. Put your logo, frame and outro in `Aditor\brand` (once).
-2. Make a folder in `Aditor\jobs` with the footage, voice-over and news text.
-3. Open the `Aditor` folder in Antigravity and write: `Read AGENTS.md. Edit jobs\<folder name>.` and what you want.
+1. Put the clips, photos, voice-over and music of the story in one folder.
+2. Open **Aditor Dashboard**, choose a style, fill in the story, click **Copy prompt**.
+3. Paste it in Antigravity, with the `Aditor` folder open. The dashboard says when to open a new chat.
+
+Finished videos and thumbnails are in `Aditor\output`.

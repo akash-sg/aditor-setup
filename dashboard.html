@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aditor</title>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--a:#f6b012;--b:#0f0f0e;--p:#1a1918;--l:#3a3733;--t:#f3efe8;--m:#aaa296;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--b);color:var(--t);font:16px/1.5 'Anek Kannada','Nirmala UI',sans-serif}
+header{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px 28px;border-bottom:1px solid var(--l)}
+h1{font-size:24px;font-weight:800;margin:0}h2{font-size:18px;font-weight:600;margin:0 0 12px}
+main{max-width:1320px;margin:auto;padding:24px 28px 60px}.chat{margin-left:auto;display:flex;gap:12px;align-items:center;color:var(--m)}.chat.full{color:var(--a);font-weight:600}
+button{font:inherit;font-weight:600;color:var(--t);background:none;border:1px solid var(--l);border-radius:6px;padding:7px 14px;cursor:pointer}button:hover{border-color:var(--m)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.styles{display:grid;grid-template-columns:repeat(4,1fr) 1.9fr 1.9fr;gap:14px;margin-bottom:30px}
+.s{padding:0;text-align:left;overflow:hidden;background:var(--p);display:flex;flex-direction:column}.s[aria-checked=true]{border-color:var(--a);box-shadow:0 0 0 1px var(--a)}
+.s .v{height:270px;background:#000;position:relative;display:flex;align-items:center;justify-content:center}.s video{width:100%;height:100%;object-fit:contain}
+.s b,.s small{display:block;padding:0 12px}.s b{padding-top:10px;font-size:17px}.s small{color:var(--m);padding-bottom:12px;font-weight:400;font-size:14px;line-height:1.35}
+.d{height:240px;aspect-ratio:9/16;background:#0a0a0a;display:flex;flex-direction:column;gap:3px}.d.w{aspect-ratio:16/9;height:auto;width:92%}.d i{background:#55504a;flex:1;display:block}.d u{background:var(--a);display:block}.d em{display:flex;gap:3px;flex:1}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}label{display:block;margin-bottom:16px;font-weight:600}label span{color:var(--m);font-weight:400}
+input,textarea,select{display:block;width:100%;margin-top:5px;font:inherit;font-weight:400;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:6px;padding:9px 11px}textarea{min-height:150px;resize:vertical}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:14px}.c{display:flex;gap:9px;align-items:center}.c input{width:18px;height:18px;margin:0;accent-color:var(--a)}
+.out{position:sticky;top:20px;align-self:start}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;max-height:420px;overflow:auto;background:var(--p);border:1px solid var(--l);border-radius:6px;padding:14px;font:14px/1.5 Consolas,'Nirmala UI',monospace}
+#copy{width:100%;margin:12px 0;padding:13px;font-size:18px;background:var(--a);border-color:var(--a);color:#111}#msg{min-height:24px;margin:0;color:var(--a)}
+@media(max-width:1000px){.styles{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.out{position:static}}@media(max-width:560px){.r{grid-template-columns:1fr}main,header{padding-inline:16px}.s .v{height:220px}}
+</style></head><body>
+<header><h1>Aditor</h1><div class="chat" id="chat"><span id="count"></span><button id="fresh" type="button">I opened a new chat</button></div></header>
+<main>
+<h2 id="hs">1. Choose a style</h2><div class="styles" role="radiogroup" aria-labelledby="hs" id="styles"></div>
+<div class="cols"><form id="f" autocomplete="off"><h2>2. Fill in the story</h2>
+<label>Folder with the clips <input name="folder" placeholder="C:\Users\...\Desktop\Fire" required></label>
+<label>News context <span>(Kannada or English, with names and places spelled correctly)</span><textarea name="context" required></textarea></label>
+<div class="r"><label>Place or date tag <span>(optional)</span><input name="tag" placeholder="ಶಿವಮೊಗ್ಗ"></label><label>Length<select name="len"><option value="up to 60 seconds">Up to 1 minute</option><option value="up to 90 seconds" selected>Up to 1.5 minutes</option><option value="up to 2 minutes">Up to 2 minutes</option><option value="3 to 6 minutes">3 to 6 minutes</option><option value="whatever the story needs">Aditor decides</option></select></label></div>
+<label>Sound<select name="sound"><option value="original sound only, no music, no voice-over">Original sound only</option><option value="the voice-over file in the folder, no music">Voice-over from the folder</option><option value="the voice-over file in the folder, with quiet music from the folder">Voice-over and music from the folder</option><option value="original sound with quiet music from the folder">Original sound and music from the folder</option><option value="music from the folder only, clips muted">Music only</option></select></label>
+<label>Hook line <span>(optional: leave empty and Aditor finds the best one)</span><input name="hook"></label>
+<label class="c"><input type="checkbox" name="thumb" checked> Make thumbnails (3 to choose from)</label>
+<label class="c" id="adl"><input type="checkbox" name="ad"> Add a local ad</label>
+<div id="ad" hidden><div class="r"><label>Shop or business name<input name="an"></label><label>Phone<input name="ap"></label></div><label>Offer and address<input name="ao"></label><label>Photo or ready banner file <span>(optional)</span><input name="ai" placeholder="banner.png"></label></div>
+<label>Anything else <span>(optional: blur the number plate, use the fire clip first...)</span><input name="more"></label>
+</form>
+<div class="out"><h2>3. Copy and paste in Antigravity</h2><pre id="p" tabindex="0"></pre><button id="copy" type="button">Copy prompt</button><p id="msg" role="status"></p></div></div>
+</main>
+<script>
+const MAX=5, S=[["two","Two pictures","Video plus photos or second clip",'<i></i><u style="height:16%"></u><i></i>'],["full","Full video","One vertical video or one speaker",'<i style="flex:3"></i><u style="height:16%"></u><i style="flex:.8;background:#222"></i>'],["clip","Clip with details","CCTV or one horizontal clip",'<u style="height:18%;margin-top:14%"></u><i></i><u style="height:10%"></u><i style="background:#222"></i>'],["interview","Interview","Two people, debate, phone-in",'<em style="flex:3"><i></i><i></i></em><u style="height:16%"></u><i style="flex:.8;background:#222"></i>'],["wide","16:9 news","Headline bar and moving ticker",'<i style="flex:6"></i><u style="height:14%"></u>'],["long","16:9 long story","Hook, point cards, voice-over, bites",'<i style="flex:3"></i><u style="height:16%;margin:0 12%"></u><i></i><u style="height:12%"></u>']];
+const $=i=>document.getElementById(i), f=$("f"), mem={get(k,d){try{return localStorage.getItem(k)??d}catch{return d}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let st=mem.get("style","two"), n=+mem.get("n",0);
+S.forEach(([id,name,sub,art])=>{const b=document.createElement("button");b.type="button";b.className="s";b.role="radio";b.dataset.id=id;
+ b.innerHTML=`<div class="v"><video muted loop playsinline preload="metadata" aria-hidden="true" src="samples/${id}.mp4"></video></div><b>${name}</b><small>${sub}</small>`;
+ const v=b.querySelector("video");v.onerror=()=>v.outerHTML=`<div class="d ${id=="wide"||id=="long"?"w":""}">${art}</div>`;
+ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)v.autoplay=true;
+ b.onclick=()=>{st=id;mem.set("style",id);draw()};b.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const i=(S.findIndex(s=>s[0]==st)+d+S.length)%S.length;st=S[i][0];mem.set("style",st);draw();$("styles").children[i].focus()}};$("styles").append(b)});
+const val=k=>f.elements[k].value.trim();
+function prompt(){const wide=st=="wide"||st=="long", ad=f.elements.ad.checked&&!wide, L=[];
+ L.push(n==0||n>=MAX?"Read AGENTS.md and lessons.md, then make this video.":"Next video, same rules. Forget the last story.");
+ L.push(`Style: ${st=="long"?"wide, long story (read the long story part of DETAILS.md)":st}`,`Folder: ${val("folder")||"..."}`,`Length: ${val("len")}`,`Sound: ${val("sound")}`);
+ if(val("tag"))L.push(`Tag: ${val("tag")}`);
+ L.push(val("hook")?`Hook line: ${val("hook")}`:"Hook line: find the best one yourself.");
+ L.push(f.elements.thumb.checked?"Thumbnails: yes, 3 hooks.":"Thumbnails: no.");
+ if(ad)L.push(`Ad: name "${val("an")}", offer "${val("ao")}", phone "${val("ap")}"${val("ai")?`, picture ${val("ai")}`:""}`);
+ if(val("more"))L.push(`Also: ${val("more")}`);
+ L.push(`Context:\n${val("context")||"..."}`);return L.join("\n")}
+function draw(){[...$("styles").children].forEach(b=>{const on=b.dataset.id==st;b.setAttribute("aria-checked",on);b.tabIndex=on?0:-1});
+ const wide=st=="wide"||st=="long";$("adl").hidden=wide;$("adl").style.display=wide?"none":"";$("ad").hidden=wide||!f.elements.ad.checked;
+ const full=n>=MAX;$("chat").classList.toggle("full",full);$("count").textContent=full?`${MAX} videos made here. Open a new chat now.`:`Video ${n+1} of ${MAX} in this chat`;$("p").textContent=prompt()}
+f.oninput=()=>{$("msg").textContent="";draw()};f.onsubmit=e=>e.preventDefault();
+$("fresh").onclick=()=>{n=0;mem.set("n",0);$("msg").textContent="";draw()};
+$("copy").onclick=async()=>{for(const k of["folder","context"])if(!val(k)){$("msg").textContent=k=="folder"?"Add the folder first.":"Add the news context first.";f.elements[k].focus();return}
+ if(f.elements.ad.checked&&!$("ad").hidden&&!val("an")&&!val("ai")){$("msg").textContent="Add the shop name or a banner file.";f.elements.an.focus();return}
+ const t=prompt(), over=n>=MAX;let ok=true;try{await navigator.clipboard.writeText(t)}catch{const r=document.createRange();r.selectNodeContents($("p"));getSelection().removeAllRanges();getSelection().addRange(r);ok=document.execCommand("copy")}
+ n=over?1:n+1;mem.set("n",n);const m=(ok?"Copied. ":"Select the text above and press Ctrl+C. ")+(over||n==1?"Open a NEW chat in Antigravity and paste.":"Paste in the same chat.");draw();$("p").textContent=t;$("msg").textContent=m};
+draw();
+</script></body></html>

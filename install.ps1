@@ -36,11 +36,13 @@ if (Test-Python) {
 
 Show-Step 80 'Editing styles'
 $home_ = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Aditor'
-New-Item -ItemType Directory -Force "$home_\brand", "$home_\jobs", "$home_\reference" | Out-Null
+New-Item -ItemType Directory -Force "$home_\brand", "$home_\jobs", "$home_\reference", "$home_\output", "$home_\samples" | Out-Null
 # always the newest styles; lessons.md is the editor's own and is never overwritten
 try {
-    Invoke-WebRequest https://raw.githubusercontent.com/akash-sg/aditor-setup/main/STYLE.md -OutFile "$home_\AGENTS.md" -UseBasicParsing
-    Invoke-WebRequest https://raw.githubusercontent.com/akash-sg/aditor-setup/main/frames.py -OutFile "$home_\frames.py" -UseBasicParsing
+    $files = @{ 'STYLE.md' = 'AGENTS.md'; 'DETAILS.md' = 'DETAILS.md'; 'frames.py' = 'frames.py'; 'make.py' = 'make.py'; 'dashboard.html' = 'dashboard.html' }
+    foreach ($f in $files.Keys) { Invoke-WebRequest "https://raw.githubusercontent.com/akash-sg/aditor-setup/main/$f" -OutFile "$home_\$($files[$f])" -UseBasicParsing -ErrorAction Stop }
+    $link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Aditor Dashboard.lnk'))
+    $link.TargetPath = "$home_\dashboard.html"; $link.Save()
 } catch { $failed += 'Editing styles (check the internet and run again)' }
 if (-not (Test-Path "$home_\lessons.md")) { Set-Content "$home_\lessons.md" '# Lessons from the editor''s corrections' -Encoding utf8 }
 
@@ -51,5 +53,5 @@ if ($failed) {
     Write-Host "Installation finished with problems. Not installed: $($failed -join ', ')"
 } else {
     Show-Step 100 'Installation done'
-    Write-Host "Ready. Open the Aditor folder on the Desktop in Antigravity. AI: read AGENTS.md in $home_ now."
+    Write-Host "Ready. Open 'Aditor Dashboard' on the Desktop, fill in the story and paste the prompt in Antigravity (with the Aditor folder open)."
 }
